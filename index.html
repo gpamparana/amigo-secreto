@@ -110,6 +110,8 @@ const S={wishes:{},config:{},loaded:false,me:NAME[LS.get('asp-me')]?LS.get('asp-
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||'').trim())?String(u).trim():'';
+const TRACK=/^(utm_|gclid$|gbraid$|wbraid$|gad_|fbclid$|msclkid$|mc_cid$|mc_eid$|srsltid$|_ga$|_gl$)/i;
+const cleanUrl=u=>{try{const x=new URL(u);[...x.searchParams.keys()].forEach(k=>{if(TRACK.test(k))x.searchParams.delete(k)});return x.toString()}catch(e){return u}};
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'enlace'}};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
 function status(t){const e=$('#status');e.textContent=t||'';e.style.display=t?'block':'none'}
@@ -155,7 +157,7 @@ function editForm(k){const it=items(k);const rows=[0,1,2].map(i=>{const x=it[i]|
 function apply(d){S.wishes=d.wishes||{};S.config=d.config||{};S.loaded=true;status('');render()}
 async function load(){try{const r=await fetch(API+'?api=1&t='+Date.now(),{credentials:'omit'});apply(await r.json())}catch(e){if(!S.loaded)status('No se pudieron cargar las listas. Recarga la página.')}}
 
-function saveList(k,btn){const out=[];for(let i=0;i<3;i++){const t=$('#t'+i).value.trim();const links=$('#l'+i).value.split(/\s+/).map(safe).filter(Boolean).slice(0,4);if(t||links.length)out.push({t,links})}
+function saveList(k,btn){const out=[];for(let i=0;i<3;i++){const t=$('#t'+i).value.trim();const links=$('#l'+i).value.split(/\s+/).map(safe).filter(Boolean).map(cleanUrl).slice(0,4);if(t||links.length)out.push({t,links})}
   btn.disabled=true;btn.textContent='Guardando…';
   fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:k,items:out})}).then(r=>r.json()).then(res=>{if(!res.ok)throw new Error(res.error);apply(res.data);closeOv();toast('Lista guardada.')}).catch(()=>{btn.disabled=false;btn.textContent='Guardar';toast('No se pudo guardar. Intenta otra vez.')})}
 
