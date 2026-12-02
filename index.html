@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Secreto Familia Pamparana</title>
+<meta name="description" content="Listas de deseos del amigo secreto de la familia Pamparana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm family occasion, festive but tidy and easy on a phone
+   IDEA: a row of paper gift tags hung on a string, one per person
+   PICTURE: your own tag (secret friend + your list) large at the top, then the wall of 18 tags
+   COLOUR and TYPE: pine green field, white tags, holly red accent, gold string; Young Serif + Figtree
+   LAYOUT: green band with title and your panel, then a searchable tag grid */
+:root{color-scheme:light dark;--bg:#f5f6f3;--pine:#0f3d2e;--pine2:#165440;--tag:#ffffff;--ink:#18211c;--mute:#5a665f;--red:#c8102e;--line:#e1e5df;--field:#ffffff;--gold:#e5b544}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1a14;--pine:#0a2b20;--pine2:#123c2e;--tag:#13281f;--ink:#ecf2ee;--mute:#9fb2a7;--red:#ff6b7d;--line:#21392f;--field:#0f2219}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--pine);color:#f3f7f4;position:relative;overflow:hidden}
+header svg.string{position:absolute;inset:0 0 auto 0;width:100%;height:70px;pointer-events:none}
+header h1{font-size:clamp(32px,5vw,50px);margin-top:18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+.chip b{color:var(--gold);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--tag);color:var(--ink);border-radius:14px;padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h2{font-size:26px;margin-bottom:8px}
+.card .lead{color:var(--mute);margin:0 0 14px}
+.who{font-family:"Young Serif",serif;font-size:clamp(34px,5vw,46px);color:var(--red);line-height:1.05;margin:4px 0 10px}
+.cover{display:grid;place-items:center;min-height:120px;border:2px dashed var(--line);border-radius:12px;text-align:center;padding:16px}
+button,.btn{font:600 16px Figtree,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+button.small{min-height:36px;padding:0 12px;font-size:14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+select,input,textarea{font:16px Figtree,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:52px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>select{flex:1 1 180px;width:auto}
+ol.w{margin:0;padding-left:22px}
+ol.w li{margin:0 0 8px}
+ol.w a{color:var(--red);font-weight:600;font-size:14px;margin-right:10px;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.tools h2{font-size:clamp(28px,3.4vw,38px)}
+.tools input{max-width:300px}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px;max-width:300px}
+.meter i{display:block;height:100%;background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
+.tag{background:var(--tag);border:1px solid var(--line);border-radius:6px 6px 14px 14px;padding:30px 18px 16px;position:relative;clip-path:polygon(18% 0,82% 0,100% 12%,100% 100%,0 100%,0 12%)}
+.tag::before{content:"";position:absolute;top:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--gold)}
+.tag h3{font-size:24px;text-align:center;margin-bottom:2px}
+.tag .st{text-align:center;color:var(--mute);font-size:14px;margin:0 0 12px}
+.tag.mine{border:2px solid var(--red)}
+.tag.empty{opacity:.78}
+.tag .acts{display:flex;justify-content:center;margin-top:10px}
+
+.owner h2{font-size:30px;margin-bottom:6px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}
+.owner .card{box-shadow:none;border:1px solid var(--line)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.claims{list-style:none;margin:0;padding:0;columns:2;column-gap:18px}
+.claims li{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0;font-size:15px}
+
+.note{color:var(--mute);font-size:14px}
+.status{background:var(--gold);color:#1b1b1b;padding:10px max(5vw,16px);font-weight:600;display:none}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:16px;z-index:9}
+#ov .card{width:min(640px,100%);max-height:90vh;overflow:auto}
+.wishrow{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;display:none;z-index:10;max-width:90vw}
+footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.claims{columns:1}}
+@media(prefers-reduced-motion:no-preference){.reveal{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<div class="status" id="status"></div>
+<header class="band">
+  <svg class="string" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q300 62 600 30 T1200 22" fill="none" stroke="#e5b544" stroke-width="2"/></svg>
+  <div class="wrap">
+    <h1>Amigo Secreto Familia Pamparana</h1>
+    <div class="facts" id="facts"><span class="chip">Cargando…</span></div>
+    <div class="hero">
+      <section class="card" id="secret"><h2>¿Quién eres?</h2><p class="lead">Cargando…</p></section>
+      <section class="card" id="mine"><h2>Tu lista</h2><p class="lead">Cargando…</p></section>
+    </div>
+  </div>
+</header>
+<main class="band"><div class="wrap">
+  <div class="tools">
+    <div><h2>Listas de deseos</h2><div class="note" id="prog"></div><div class="meter"><i id="bar" style="width:0"></i></div></div>
+    <input id="q" type="search" placeholder="Buscar persona o regalo" aria-label="Buscar persona o regalo">
+  </div>
+  <div class="grid" id="grid"></div>
+</div></main>
+<footer>Cualquier persona con el enlace puede editar las listas. Tu nombre y tu amigo secreto quedan guardados solo en este teléfono o computador.</footer>
+<div id="ov" role="dialog" aria-modal="true"><div class="card" id="ovc"></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const P=[["flavia","Flavia"],["martin","Martin"],["fiori","Fiori"],["roxi","Roxi"],["henry","Henry"],["clau","Clau"],["fabri","Fabri"],["vito","Vito"],["pelu","Pelu"],["giovi","Giovi"],["chere","Chere"],["ali","Ali"],["maca","Maca"],["pancho","Pancho"],["lucky","Lucky"],["trini","Trini"],["ale","Ale"],["vicky","Vicky"]];
+const API='https://script.google.com/macros/s/AKfycbzR9DvxaUDjLRuw9C7zaSCn0ebOH5J03myi-ZnbWcYreNcBkfdbldgFUZPB4DIM07wX/exec';
+const NAME=Object.fromEntries(P);
+const KEYS=P.map(p=>p[0]);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const S={wishes:{},config:{},loaded:false,me:NAME[LS.get('asp-me')]?LS.get('asp-me'):null,friend:NAME[LS.get('asp-friend')]?LS.get('asp-friend'):null,q:''};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||'').trim())?String(u).trim():'';
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return 'enlace'}};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
+function status(t){const e=$('#status');e.textContent=t||'';e.style.display=t?'block':'none'}
+function items(k){const w=S.wishes[k];return w&&Array.isArray(w.items)?w.items.filter(i=>i&&(i.t||(i.links||[]).length)):[]}
+function listHTML(k){const it=items(k);if(!it.length)return '<p class="note">Todavía no hay deseos en esta lista.</p>';
+  return '<ol class="w">'+it.map(i=>{const ls=(i.links||[]).map(safe).filter(Boolean);return '<li>'+esc(i.t||'Ver enlace')+(ls.length?'<br>'+ls.map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(host(u))+'</a>').join(''):'')+'</li>'}).join('')+'</ol>'}
+function parseDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null}
+
+function renderFacts(){const c=S.config,f=[];const d=parseDate(c.fecha);
+  if(d)f.push('<span class="chip">Navidad: <b>'+esc(d.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'}))+'</b>'+(c.horario?', '+esc(c.horario):'')+'</span>');
+  if(c.lugar)f.push('<span class="chip">Lugar: <b>'+esc(c.lugar)+'</b></span>');
+  f.push('<span class="chip">Presupuesto: <b>'+esc(c.presupuesto||'por definir')+'</b></span>');
+  if(d){const t=new Date();t.setHours(0,0,0,0);const n=Math.round((d-t)/864e5);if(n>=0)f.push('<span class="chip">'+(n===0?'Es hoy':'Faltan <b>'+n+'</b> días')+'</span>')}
+  f.push('<span class="chip">'+KEYS.length+' participantes</span>');
+  $('#facts').innerHTML=f.join('')}
+
+function renderSecret(){const el=$('#secret');if(!S.loaded)return;
+  if(!S.me){el.innerHTML='<h2>¿Quién eres?</h2><p class="lead">Elige tu nombre una vez. Este teléfono o computador lo recuerda.</p><div class="row"><select id="pick" aria-label="Tu nombre"><option value="">Selecciona tu nombre</option>'+P.map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('')+'</select><button id="pickgo">Soy yo</button></div>';return}
+  const top='<div class="row" style="justify-content:space-between"><h2>Hola, '+esc(NAME[S.me])+'</h2><button class="ghost small" id="chg">No soy '+esc(NAME[S.me])+'</button></div>';
+  if(!S.friend){el.innerHTML=top+'<p class="lead">¿A quién le regalas? Guárdalo para tener su lista a mano. Queda solo en este teléfono o computador.</p><div class="row"><select id="fr" aria-label="Tu amigo secreto"><option value="">Selecciona a tu amigo secreto</option>'+P.filter(([k])=>k!==S.me).map(([k,n])=>'<option value="'+k+'">'+esc(n)+'</option>').join('')+'</select><button id="frgo">Guardar</button></div>';return}
+  el.innerHTML=top+'<div class="reveal"><p class="lead" style="margin:0">Le regalas a</p><div class="who">'+esc(NAME[S.friend])+'</div>'+listHTML(S.friend)+'<div class="row" style="margin-top:12px"><button class="ghost small" id="frx">Cambiar</button></div></div>'}
+
+function renderMine(){const el=$('#mine');if(!S.loaded)return;
+  if(!S.me){el.innerHTML='<h2>Tu lista</h2><p class="lead">Elige tu nombre para escribir tus tres deseos.</p>';return}
+  const it=items(S.me);
+  el.innerHTML='<div class="row" style="justify-content:space-between"><h2>Tu lista</h2><button class="small" data-edit="'+S.me+'">'+(it.length?'Editar':'Escribir mis deseos')+'</button></div><p class="lead">'+it.length+' de 3 deseos. Agrega un enlace a la tienda si puedes.</p>'+listHTML(S.me)}
+
+function renderGrid(){const q=S.q.trim().toLowerCase();let done=0;
+  const cards=P.map(([k,n])=>{const it=items(k);if(it.length)done++;
+    const txt=(n+' '+it.map(i=>i.t||'').join(' ')).toLowerCase();if(q&&!txt.includes(q))return '';
+    return '<article class="tag'+(k===S.me?' mine':'')+(it.length?'':' empty')+'"><h3>'+esc(n)+'</h3><p class="st">'+(it.length?it.length+(it.length===1?' deseo':' deseos'):'Sin lista aún')+'</p>'+(it.length?listHTML(k):'')+'<div class="acts"><button class="ghost small" data-edit="'+k+'">'+(k===S.me?'Editar mi lista':it.length?'Editar':'Escribir lista')+'</button></div></article>'}).join('');
+  $('#grid').innerHTML=cards||'<p class="note">Nada coincide con la búsqueda.</p>';
+  $('#prog').textContent=done+' de '+KEYS.length+' personas ya enviaron su lista.';
+  $('#bar').style.width=Math.round(done/KEYS.length*100)+'%'}
+
+function render(){renderFacts();renderSecret();renderMine();renderGrid()}
+function openOv(html){$('#ovc').innerHTML=html;$('#ov').style.display='grid';const f=$('#ovc').querySelector('textarea,input,button');if(f)f.focus()}
+function closeOv(){$('#ov').style.display='none';$('#ovc').innerHTML=''}
+
+function editForm(k){const it=items(k);const rows=[0,1,2].map(i=>{const x=it[i]||{};return '<div class="wishrow"><label for="t'+i+'">Deseo '+(i+1)+'</label><textarea id="t'+i+'" maxlength="300" placeholder="Ej: libro, talla, color, tienda">'+esc(x.t||'')+'</textarea><label for="l'+i+'">Enlaces (uno por línea, opcional)</label><textarea id="l'+i+'" maxlength="2000" placeholder="https://...">'+esc((x.links||[]).join('\n'))+'</textarea></div>'}).join('');
+  openOv('<h2>Lista de '+esc(NAME[k])+'</h2><p class="lead">Hasta tres deseos. Los enlaces deben empezar con https://</p>'+rows+'<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="ghost" id="cx">Cancelar</button><button id="sv" data-k="'+k+'">Guardar</button></div>')}
+
+function apply(d){S.wishes=d.wishes||{};S.config=d.config||{};S.loaded=true;status('');render()}
+async function load(){try{const r=await fetch(API+'?api=1&t='+Date.now(),{credentials:'omit'});apply(await r.json())}catch(e){if(!S.loaded)status('No se pudieron cargar las listas. Recarga la página.')}}
+
+function saveList(k,btn){const out=[];for(let i=0;i<3;i++){const t=$('#t'+i).value.trim();const links=$('#l'+i).value.split(/\s+/).map(safe).filter(Boolean).slice(0,4);if(t||links.length)out.push({t,links})}
+  btn.disabled=true;btn.textContent='Guardando…';
+  fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:k,items:out})}).then(r=>r.json()).then(res=>{if(!res.ok)throw new Error(res.error);apply(res.data);closeOv();toast('Lista guardada.')}).catch(()=>{btn.disabled=false;btn.textContent='Guardar';toast('No se pudo guardar. Intenta otra vez.')})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit){editForm(b.dataset.edit);return}
+  switch(b.id){
+    case 'pickgo':{const k=$('#pick').value;if(!k){toast('Selecciona tu nombre.');break}S.me=k;LS.set('asp-me',k);if(S.friend===k){S.friend=null;LS.set('asp-friend',null)}render();break}
+    case 'chg':S.me=null;S.friend=null;LS.set('asp-me',null);LS.set('asp-friend',null);render();break;
+    case 'frgo':{const k=$('#fr').value;if(!k){toast('Selecciona un nombre.');break}S.friend=k;LS.set('asp-friend',k);renderSecret();break}
+    case 'frx':S.friend=null;LS.set('asp-friend',null);renderSecret();break;
+    case 'cx':closeOv();break;
+    case 'sv':saveList(b.dataset.k,b);break;
+  }});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#ov').style.display==='grid')closeOv()});
+$('#q').addEventListener('input',e=>{S.q=e.target.value;renderGrid()});
+setInterval(()=>{if(document.visibilityState==='visible'&&$('#ov').style.display!=='grid')load()},60000);
+load();
+}
+</script>
+</body>
+</html>
